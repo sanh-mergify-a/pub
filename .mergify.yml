@@ -1,3 +1,13 @@
 queue_rules:
   - name: default
-    merge_method: merge
+    queue_conditions: []
+pull_request_rules:
+  - name: merge everything
+    conditions: []
+    actions:
+      queue: {}
+      comment:
+        message: fork config is live
+commands_restrictions:
+  queue:
+    conditions: true
