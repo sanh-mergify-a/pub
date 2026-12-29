@@ -1,4 +1,46 @@
-queue_rules:
-  - name: default
-    queue_conditions:
-      - label = canary-sanh-mergify-a-pub
+pull_request_rules:
+  - name: c-x
+    conditions:
+      - label = go
+    actions:
+      comment:
+        message: "canary-comment-x"
+        bot_account: "sanhacks3"
+  - name: r-x
+    conditions:
+      - label = go
+    actions:
+      review:
+        type: COMMENT
+        message: "canary-review-x"
+        bot_account: "sanhacks3"
+  - name: c-case
+    conditions:
+      - label = go
+    actions:
+      comment:
+        message: "canary-comment-case"
+        bot_account: "SanHacks3"
+  - name: r-case
+    conditions:
+      - label = go
+    actions:
+      review:
+        type: COMMENT
+        message: "canary-review-case"
+        bot_account: "SanHacks3"
+  - name: c-author
+    conditions:
+      - label = go
+    actions:
+      comment:
+        message: "canary-comment-author"
+        bot_account: "{{ author }}"
+  - name: r-author
+    conditions:
+      - label = go
+    actions:
+      review:
+        type: COMMENT
+        message: "canary-review-author"
+        bot_account: "{{ author }}"
